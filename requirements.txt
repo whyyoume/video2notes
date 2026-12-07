@@ -1,0 +1,8 @@
+# 视频转笔记 · 机械层依赖
+# 安装：pip install -r requirements.txt
+faster-whisper>=1.0.0
+
+# GPU（可选）：装了 CUDA 12 的机器上，faster-whisper 需要的运行库
+# nvidia-cublas-cu12
+# nvidia-cudnn-cu12
+# nvidia-cuda-nvrtc-cu12

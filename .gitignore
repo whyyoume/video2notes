@@ -1,0 +1,27 @@
+# 内部交接单，不公开
+_接续.md
+
+# 产物
+out/
+dist/
+
+# 打包后的运行环境
+bin/
+models/
+tools/
+
+# 临时
+*.tmp
+*.log
+.frames-*/
+__pycache__/
+*.pyc
+
+# 别把个人素材带进来
+samples/
+*.transcript.md
+*.transcript.done
+
+# inbox 里是用户的视频，不进仓库
+inbox/*
+!inbox/放视频到这里.txt

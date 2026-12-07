@@ -1,0 +1,63 @@
+{
+  "name": "视频转笔记",
+  "id": "video2notes",
+  "version": "0.1.0",
+  "entry": "run.bat",
+  "platform": "windows-x64",
+  "requires": {
+    "os": "Windows 10 / 11",
+    "shell": "PowerShell 5.1+",
+    "ai": "豆包电脑版（工作任务 → 本地电脑）；或任意可执行本地命令的 AI 代理",
+    "disk_mb": 2000,
+    "gpu": "optional"
+  },
+  "model": {
+    "default": "large-v3-turbo",
+    "path": "models/large-v3-turbo",
+    "optional": ["small"],
+    "download_at_runtime": false,
+    "env_override": "V2N_MODEL"
+  },
+  "no_interaction": true,
+  "protocol": {
+    "ok": "最后一行 RESULT:{json}",
+    "error": "ERROR:<CODE>:<说明>，退出码 2",
+    "doctor": "一行 JSON（纯 ASCII），退出码 0=ok / 10=缺包 / 11=缺 ffmpeg / 12=缺模型 / 13=磁盘不足"
+  },
+  "commands": {
+    "doctor": {
+      "args": [],
+      "stdout": "json",
+      "fields": ["status", "code", "version", "ffmpeg", "ffprobe", "model",
+                 "model_name", "gpu", "ocr", "disk_free_mb"]
+    },
+    "transcribe": {
+      "args": ["<video-or-url>", "--lang zh", "--terms a,b,c",
+               "--device cuda|cpu", "--force", "--out <dir>"],
+      "outputs": ["out/<name>.transcript.md", "out/<name>.transcript.done"],
+      "timeout_min": 60,
+      "resumable": "out/<name>.transcript.done 存在则跳过"
+    },
+    "frames": {
+      "args": ["<video>", "--every 15", "--out <dir>"],
+      "outputs": ["out/<name>.sheet-NN.jpg", "out/<name>.sheet.ocr.txt"],
+      "grid": "5x4（每张最多 20 格）",
+      "every_default": "自动，整片约 60 格"
+    },
+    "export": {
+      "args": ["<video>", "--times 03:20,07:45", "--out <dir>"],
+      "outputs": ["out/<name>.images/<nn>-<mm>m<ss>s.png"]
+    }
+  },
+  "outputs": {
+    "note": "out/<name>.md",
+    "transcript": "out/<name>.transcript.md",
+    "images": "out/<name>.images/"
+  },
+  "contracts": [
+    "docs/NOTE-SPEC.md",
+    "docs/FIGURE-SPEC.md",
+    "docs/TROUBLESHOOT.md"
+  ],
+  "prompt": "AI-PROMPT.md"
+}
