@@ -2,7 +2,7 @@
 _接续.md
 
 # 产物
-out/
+out/*
 dist/
 !out/笔记会输出到这里.txt
 
