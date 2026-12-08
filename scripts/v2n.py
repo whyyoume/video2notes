@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 AUDIO_EXTS = {".wav", ".mp3", ".m4a", ".flac", ".ogg", ".aac", ".opus"}
 MEDIA_EXTS = {".mp4", ".mkv", ".webm", ".mov", ".flv", ".avi", ".ts", ".m4v"}
@@ -353,6 +353,10 @@ def cmd_transcribe(a):
 
     import numpy as np
     audio = np.fromfile(pcm, dtype=np.float32)
+
+    # 失败时也要清掉临时音轨，否则 out\ 里会留一个几十 MB 的 .f32
+    import atexit
+    atexit.register(lambda: pcm.unlink(missing_ok=True))
 
     model = _load_whisper(model_dir, a.device)
     out("转录中…（长视频会很久，中途不要重复启动）")

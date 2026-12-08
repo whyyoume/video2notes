@@ -1,7 +1,7 @@
 {
   "name": "视频转笔记",
   "id": "video2notes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "entry": "run.bat",
   "platform": "windows-x64",
   "requires": {
@@ -50,6 +50,7 @@
     }
   },
   "outputs": {
+    "default_dir": "out",
     "note": "out/<name>.md",
     "transcript": "out/<name>.transcript.md",
     "images": "out/<name>.images/"
